@@ -2305,4 +2305,40 @@ setInterval(updateDiagnostics,2000);
  window.addEventListener('resize',apply,{passive:true});
  apply();
 })();
+</script><script>
+// iPhone-only swipe navigation. Delegates to the existing history/navigation functions.
+(function () {
+  if (!/iPhone/i.test(navigator.userAgent || '')) return;
+  const ignored = 'button, a, input, select, textarea, label, [contenteditable], .caption, #playbackPanel, #legendPanel, #diagPane, #paneSwitches, .userbar';
+  let gesture = null;
+  document.addEventListener('touchstart', function (event) {
+    gesture = null;
+    if (event.touches.length !== 1 || document.getElementById('paneSwitches').hidden) return;
+    if (event.target.closest(ignored)) return;
+    const touch = event.touches[0];
+    const screenWidth = document.documentElement.clientWidth;
+    // Avoid iOS system navigation gestures from the left/right screen edges.
+    if (touch.clientX < 25 || touch.clientX > screenWidth - 25) return;
+    gesture = { x: touch.clientX, y: touch.clientY, time: Date.now(), cancelled: false };
+  }, { passive: true });
+  document.addEventListener('touchmove', function (event) {
+    if (!gesture) return;
+    if (event.touches.length !== 1) { gesture = null; return; }
+    const touch = event.touches[0];
+    if (Math.abs(touch.clientY - gesture.y) > 35 && Math.abs(touch.clientY - gesture.y) > Math.abs(touch.clientX - gesture.x)) gesture.cancelled = true;
+  }, { passive: true });
+  document.addEventListener('touchcancel', function () { gesture = null; }, { passive: true });
+  document.addEventListener('touchend', function (event) {
+    const start = gesture;
+    gesture = null;
+    if (!start || start.cancelled || event.changedTouches.length !== 1) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Date.now() - start.time > 850 || Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (document.getElementById('paneSwitches').hidden) return;
+    if (dx < 0) navigateForward();
+    else navigateBack();
+  }, { passive: true });
+})();
 </script></body></html>
