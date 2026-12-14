@@ -266,6 +266,42 @@ body #observationDateTime[hidden]{display:none!important}
   #status.status{top:43px!important;left:var(--phone-edge-left)!important;max-width:48vw!important;font-size:11px!important}
   .portableCredit{display:none!important}
 }
+
+/* Adaptive compact information layout: preserve the photo's central viewing area. */
+@media (orientation:landscape) and (max-height:520px) and (max-width:1000px) and (pointer:coarse) {
+  .caption{
+    width:clamp(190px,32vw,310px)!important;
+    max-width:min(34vw,310px)!important;
+    max-height:min(58dvh,245px)!important;
+    padding:7px 9px!important;
+    background:rgba(9,20,19,.78)!important;
+    overflow-y:auto!important;
+    scrollbar-width:thin;
+  }
+  .caption .wikiTaxonomy{
+    max-height:clamp(54px,13dvh,92px)!important;
+    padding:5px 7px!important;
+    margin-bottom:5px!important;
+    overflow-y:auto!important;
+  }
+  .caption .taxTitle{font-size:9px!important;letter-spacing:.06em!important;margin-bottom:3px!important}
+  .caption .taxBody{font-size:10px!important;line-height:1.15!important}
+  .caption .taxRow{grid-template-columns:minmax(48px,30%) 1fr!important;gap:5px!important;padding:1px 0!important}
+  .caption .scientific{font-size:clamp(14px,2.15vw,20px)!important;line-height:1.1!important}
+  .caption .species{font-size:11px!important;line-height:1.2!important}
+  .caption #researchGradeTab,.caption #wildCaptiveTag{font-size:9px!important;min-height:24px!important;padding:3px 6px!important;line-height:15px!important;gap:4px!important}
+  .caption .researchGradeDot{width:14px!important;height:14px!important;font-size:10px!important}
+  .caption #researchGradeTab:not([hidden]) + #wildCaptiveTag:not([hidden]){margin-left:6px!important}
+  .caption #observationLink:not([hidden]){font-size:10px!important;margin-top:7px!important;padding:5px 7px!important}
+  #locationInfoStack{width:min(33vw,265px)!important;max-width:min(33vw,265px)!important}
+}
+/* Shorter landscape screens: prioritize the photograph even more. */
+@media (orientation:landscape) and (max-height:360px) and (max-width:1000px) and (pointer:coarse) {
+  .caption{max-height:51dvh!important;width:29vw!important;max-width:29vw!important}
+  .caption .wikiTaxonomy{max-height:10dvh!important}
+  #globeBox.globeBox{width:70px!important;height:70px!important}
+  #locationInfoStack{bottom:calc(var(--phone-edge-bottom) + 77px)!important}
+}
 </style>
 <script>
 // Presentation-only selection. Other browsers retain the unmodified standard layout.
