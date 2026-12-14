@@ -241,64 +241,30 @@ body #observationDateTime[hidden]{display:none!important}
 }
 </style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style id="iphoneSafariLandscapeStyles" media="not all">
-/* iPhone landscape Safari: presentation-only responsive overrides.
-   Deliberately leaves observation selection, fetching, buffering and timers unchanged. */
+/* iPhone Safari landscape web-app layout: unscaled panels, distinct zones. */
 @media (orientation:landscape) and (max-height:520px) and (max-width:1000px) and (pointer:coarse) {
+  :root{--phone-edge-left:max(12px,env(safe-area-inset-left));--phone-edge-right:max(12px,env(safe-area-inset-right));--phone-edge-bottom:max(9px,env(safe-area-inset-bottom));}
   html,body{height:100%;height:100dvh;overflow:hidden}
-  .paneSwitches{
-    left:max(10px,env(safe-area-inset-left))!important;
-    top:max(5px,env(safe-area-inset-top))!important;
-    max-width:58vw;gap:5px!important;
-    transform:scale(.88)!important;transform-origin:top left!important;
-  }
-  .paneSwitches button{font-size:11px!important;padding:6px 9px!important;min-height:29px}
-  .paneSwitches #diagToggle{font-size:11px!important;padding:6px 9px!important;min-height:29px}
-  .userbar{
-    right:max(10px,env(safe-area-inset-right))!important;
-    top:max(5px,env(safe-area-inset-top))!important;
-    transform:scale(.75)!important;transform-origin:top right!important;
-  }
-  .caption{
-    left:max(10px,env(safe-area-inset-left))!important;
-    bottom:max(7px,env(safe-area-inset-bottom))!important;
-    right:auto!important;
-    width: min(570px,62vw)!important;
-    max-width:62vw!important;
-    max-height:65dvh!important;
-    padding:8px 10px!important;
-    overflow-y:auto!important;overflow-x:hidden!important;
-    transform:scale(.78)!important;transform-origin:bottom left!important;
-    border-radius:9px!important;
-    -webkit-overflow-scrolling:touch;
-  }
-  .caption .scientific{font-size:clamp(19px,3.5vw,32px)!important}
-  .caption .species{font-size:clamp(12px,1.8vw,16px)!important}
-  .caption .wikiTaxonomy{max-height:26dvh!important;padding:7px 9px!important;margin-bottom:8px!important}
-  .caption .taxBody{font-size:12px!important}
-  .caption #researchGradeTab,.caption #wildCaptiveTag{min-height:30px!important;padding:4px 9px!important;font-size:11px!important;line-height:18px!important}
+  .paneSwitches{position:fixed!important;top:max(7px,env(safe-area-inset-top))!important;left:var(--phone-edge-left)!important;right:auto!important;width:auto!important;max-width:58vw!important;gap:5px!important;flex-wrap:wrap!important;transform:none!important;z-index:30!important}
+  .paneSwitches button,.paneSwitches #diagToggle{font:500 10px/1.2 Segoe UI,Arial,sans-serif!important;padding:6px 7px!important;min-height:28px!important;width:auto!important;height:auto!important;transform:none!important}
+  .userbar{position:fixed!important;top:max(7px,env(safe-area-inset-top))!important;right:var(--phone-edge-right)!important;left:auto!important;max-width:35vw!important;transform:none!important;z-index:29!important;font-size:10px!important}
+  .userbar .userIdentity{max-width:22vw!important}.userbar .userStats{font-size:10px!important}
+  .userbar #settingsButton{min-height:29px!important;padding:5px 7px!important;font-size:10px!important}
+  .caption{position:fixed!important;left:var(--phone-edge-left)!important;right:auto!important;bottom:var(--phone-edge-bottom)!important;top:auto!important;width:52vw!important;max-width:52vw!important;max-height:calc(100dvh - 69px - env(safe-area-inset-bottom))!important;overflow:auto!important;padding:8px 10px!important;transform:none!important;border-radius:9px!important;-webkit-overflow-scrolling:touch}
+  .caption .scientific{font-size:clamp(17px,2.7vw,25px)!important}.caption .species{font-size:12px!important;margin-top:4px!important;margin-bottom:7px!important}
+  .caption .wikiTaxonomy{max-height:23dvh!important;padding:7px 9px!important;margin-bottom:8px!important}.caption .taxBody{font-size:11px!important}.caption .taxRow{gap:6px!important;padding:2px 0!important}
+  .caption #researchGradeTab,.caption #wildCaptiveTag{min-height:29px!important;padding:4px 8px!important;font-size:10px!important;line-height:18px!important;margin-bottom:5px!important}
   .caption #researchGradeTab:not([hidden]) + #wildCaptiveTag:not([hidden]){margin-left:9px!important}
-  .caption #observationLink:not([hidden]){margin-top:10px!important;padding:6px 10px!important}
-  .globeBox{
-    width:110px!important;height:110px!important;
-    right:max(12px,env(safe-area-inset-right))!important;
-    bottom:max(8px,env(safe-area-inset-bottom))!important;
-    transform:none!important;padding:5px!important;
-  }
-  #locationInfoStack{
-    right:max(12px,env(safe-area-inset-right))!important;
-    bottom:calc(max(8px,env(safe-area-inset-bottom)) + 116px)!important;
-    max-width:32vw!important;
-    transform:scale(.78)!important;transform-origin:bottom right!important;
-  }
-  .playbackPanel,.legendPanel{
-    left:max(10px,env(safe-area-inset-left))!important;
-    max-width:56vw!important;max-height:64dvh!important;overflow:auto!important;
-    transform:scale(.8)!important;transform-origin:top left!important;
-  }
-  .playbackPanel{top:43px!important}
-  .legendPanel{top:43px!important}
-  #diagPane{max-width:75vw!important;max-height:75dvh!important;overflow:auto!important}
-  .settings{max-height:75dvh!important;overflow:auto!important;right:max(10px,env(safe-area-inset-right))!important}
+  .caption .detail,.caption #order{font-size:11px!important;margin-top:5px!important}.caption #observationLink:not([hidden]){margin-top:9px!important;padding:6px 9px!important;font-size:11px!important}
+  #globeBox.globeBox{position:fixed!important;right:var(--phone-edge-right)!important;bottom:var(--phone-edge-bottom)!important;left:auto!important;top:auto!important;width:clamp(74px,14vw,105px)!important;height:clamp(74px,14vw,105px)!important;transform:none!important;padding:5px!important}
+  #locationInfoStack{position:fixed!important;right:var(--phone-edge-right)!important;left:auto!important;bottom:calc(var(--phone-edge-bottom) + clamp(74px,14vw,105px) + 7px)!important;top:auto!important;width:35vw!important;max-width:35vw!important;align-items:flex-end!important;gap:4px!important;transform:none!important}
+  #locationInfoStack #observationDateTime,#locationInfoStack #weatherBadge,#locationInfoStack #countryBadge{font-size:10px!important;line-height:1.25!important;padding:4px 6px!important;max-width:100%!important;white-space:normal!important;text-align:right!important}
+  #locationInfoStack .flagicon{width:23px!important;height:16px!important}
+  .playbackPanel,.legendPanel{position:fixed!important;left:var(--phone-edge-left)!important;right:auto!important;top:44px!important;width:min(330px,52vw)!important;max-width:52vw!important;max-height:calc(100dvh - 55px)!important;overflow:auto!important;transform:none!important;z-index:31!important}
+  #diagPane{position:fixed!important;top:45px!important;right:var(--phone-edge-right)!important;max-width:68vw!important;max-height:calc(100dvh - 55px)!important;overflow:auto!important}
+  #settings.settings{position:fixed!important;top:44px!important;right:var(--phone-edge-right)!important;width:min(310px,62vw)!important;max-height:calc(100dvh - 55px)!important;overflow:auto!important;padding:10px!important}
+  #status.status{top:43px!important;left:var(--phone-edge-left)!important;max-width:48vw!important;font-size:11px!important}
+  .portableCredit{display:none!important}
 }
 </style>
 <script>
