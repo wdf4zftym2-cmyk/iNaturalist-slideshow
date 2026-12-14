@@ -2277,4 +2277,32 @@ setInterval(updateDiagnostics,2000);
  else if(mq.addListener)mq.addListener(schedule);
  schedule();
 })();
+</script><script>
+// iPhone presentation override: inline-important styles bypass legacy CSS specificity.
+(function(){
+ const ua=navigator.userAgent||'';
+ if(!/iPhone/i.test(ua))return;
+ const media=window.matchMedia('(orientation: landscape) and (max-height: 600px)');
+ const ids=['researchGradeTab','wildCaptiveTag','observationLink','wikiTaxonomy','wikiTaxonomyBody','researchGradeDot'];
+ const original=new Map();
+ function set(node,styles){if(!node)return;for(const [k,v] of Object.entries(styles))node.style.setProperty(k,v,'important')}
+ function apply(){
+   const active=media.matches;
+   for(const id of ids){const node=document.getElementById(id);if(!node)continue;
+     if(!original.has(id))original.set(id,node.getAttribute('style'));
+     if(!active){const old=original.get(id);if(old===null)node.removeAttribute('style');else node.setAttribute('style',old);continue}
+   }
+   if(!active)return;
+   const label={display:'flex','align-items':'center','justify-content':'flex-start',width:'max-content','max-width':'100%',height:'auto','min-height':'0',margin:'0 0 3px 0',padding:'0',border:'0','border-radius':'0',background:'transparent','box-shadow':'none',filter:'none',color:'#9ce9b3','font-size':'11px','font-weight':'600','line-height':'1.25','white-space':'normal','letter-spacing':'0'};
+   set(document.getElementById('researchGradeTab'),label);
+   set(document.getElementById('wildCaptiveTag'),label);
+   set(document.getElementById('researchGradeDot'),{display:'none'});
+   set(document.getElementById('observationLink'),{display:'inline',width:'auto','min-height':'0',margin:'5px 0 0',padding:'0',background:'transparent',border:'0','border-radius':'0','box-shadow':'none',color:'#9ce9b3','text-decoration':'underline','font-size':'11px','font-weight':'600'});
+   set(document.getElementById('wikiTaxonomy'),{height:'auto','min-height':'0','max-height':'none',overflow:'visible','overflow-y':'visible','overflow-x':'visible',margin:'5px 0 8px',padding:'5px 7px'});
+   set(document.getElementById('wikiTaxonomyBody'),{height:'auto','max-height':'none',overflow:'visible'});
+ }
+ if(media.addEventListener)media.addEventListener('change',apply);else media.addListener(apply);
+ window.addEventListener('resize',apply,{passive:true});
+ apply();
+})();
 </script></body></html>
